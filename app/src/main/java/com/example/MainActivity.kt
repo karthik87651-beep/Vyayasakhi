@@ -222,15 +222,17 @@ private fun VyayaAppRoot(vm: VyayaViewModel = viewModel()) {
                     currency = state.currency,
                     onDismiss = vm::closeTransactionModal,
                     onSave = vm::saveTransaction,
-                    onAddNewCategory = vm::openAddCategoryDialog
+                    onAddNewCategory = vm::openAddCategoryDialog,
+                    onEditCategoryStyle = vm::openEditCategoryDialog
                 )
             }
 
-            // Add Custom Category Dialog
+            // Add / Customize Category Dialog
             if (state.isAddCategoryDialogOpen) {
                 AddCategoryDialog(
+                    editingCategory = state.editingCategory,
                     onDismiss = vm::closeAddCategoryDialog,
-                    onCreate = vm::addCustomCategory
+                    onCreate = vm::saveCategory
                 )
             }
         }

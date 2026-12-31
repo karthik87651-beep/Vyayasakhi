@@ -84,6 +84,10 @@ class VyayaRepository(
         return entity
     }
 
+    suspend fun updateCategory(category: CategoryEntity) {
+        categoryDao.insert(category)
+    }
+
     suspend fun deleteCustomCategory(id: String) {
         categoryDao.deleteCustom(id)
         budgetDao.deleteByCategoryId(id)

@@ -69,6 +69,7 @@ data class VyayaUiState(
     val editingTransaction: TransactionEntity? = null,
     // Category modal state
     val isAddCategoryDialogOpen: Boolean = false,
+    val editingCategory: CategoryEntity? = null,
     // Transactions filters
     val searchQuery: String = "",
     val filterCategoryId: String? = null,
@@ -236,6 +237,7 @@ private data class LocalUiState(
     val isTransactionModalOpen: Boolean = false,
     val editingTransaction: TransactionEntity? = null,
     val isAddCategoryDialogOpen: Boolean = false,
+    val editingCategory: CategoryEntity? = null,
     val searchQuery: String = "",
     val filterCategoryId: String? = null,
     val filterType: TransactionType? = null,
@@ -287,6 +289,7 @@ class VyayaViewModel(application: Application) : AndroidViewModel(application) {
             isTransactionModalOpen = local.isTransactionModalOpen,
             editingTransaction = local.editingTransaction,
             isAddCategoryDialogOpen = local.isAddCategoryDialogOpen,
+            editingCategory = local.editingCategory,
             searchQuery = local.searchQuery,
             filterCategoryId = local.filterCategoryId,
             filterType = local.filterType,
@@ -395,18 +398,47 @@ class VyayaViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun openAddCategoryDialog() {
-        localState.value = localState.value.copy(isAddCategoryDialogOpen = true)
+        localState.value = localState.value.copy(
+            isAddCategoryDialogOpen = true,
+            editingCategory = null
+        )
+    }
+
+    fun openEditCategoryDialog(category: CategoryEntity) {
+        localState.value = localState.value.copy(
+            isAddCategoryDialogOpen = true,
+            editingCategory = category
+        )
     }
 
     fun closeAddCategoryDialog() {
-        localState.value = localState.value.copy(isAddCategoryDialogOpen = false)
+        localState.value = localState.value.copy(
+            isAddCategoryDialogOpen = false,
+            editingCategory = null
+        )
     }
 
-    fun addCustomCategory(name: String, iconKey: String, colorHex: String, isIncomeFriendly: Boolean) {
+    fun saveCategory(name: String, iconKey: String, colorHex: String, isIncomeFriendly: Boolean) {
+        val editing = localState.value.editingCategory
         viewModelScope.launch {
-            repository.addCustomCategory(name, iconKey, colorHex, isIncomeFriendly)
-            localState.value = localState.value.copy(isAddCategoryDialogOpen = false)
-            showMessage("Category \"$name\" added")
+            if (editing == null) {
+                repository.addCustomCategory(name, iconKey, colorHex, isIncomeFriendly)
+                showMessage("Category \"$name\" added")
+            } else {
+                repository.updateCategory(
+                    editing.copy(
+                        name = name,
+                        iconKey = iconKey,
+                        colorHex = colorHex,
+                        isIncomeFriendly = isIncomeFriendly
+                    )
+                )
+                showMessage("Updated \"$name\" style")
+            }
+            localState.value = localState.value.copy(
+                isAddCategoryDialogOpen = false,
+                editingCategory = null
+            )
         }
     }
 

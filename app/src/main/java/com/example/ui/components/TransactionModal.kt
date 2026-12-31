@@ -25,6 +25,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.CalendarToday
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DatePicker
@@ -76,7 +77,8 @@ fun TransactionModalSheet(
     currency: CurrencyOption,
     onDismiss: () -> Unit,
     onSave: (amount: Double, type: TransactionType, categoryId: String, dateIso: String, note: String) -> Unit,
-    onAddNewCategory: () -> Unit
+    onAddNewCategory: () -> Unit,
+    onEditCategoryStyle: (CategoryEntity) -> Unit
 ) {
     val vyaya = VyayaThemeTokens.colors
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -279,17 +281,42 @@ fun TransactionModalSheet(
                     style = MaterialTheme.typography.labelMedium,
                     color = vyaya.mutedText
                 )
-                TextButton(
-                    onClick = onAddNewCategory,
-                    modifier = Modifier.testTag("modal_add_category_button")
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.Outlined.Add,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text("Custom", style = MaterialTheme.typography.labelMedium)
+                    val selectedCat = categories.firstOrNull { it.id == selectedCategoryId }
+                    if (selectedCat != null) {
+                        TextButton(
+                            onClick = { onEditCategoryStyle(selectedCat) },
+                            modifier = Modifier.testTag("modal_edit_category_style_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Palette,
+                                contentDescription = "Customize category color and icon",
+                                tint = parseHexColor(selectedCat.colorHex),
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                text = "Style",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                    }
+                    TextButton(
+                        onClick = onAddNewCategory,
+                        modifier = Modifier.testTag("modal_add_category_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Add,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text("Custom", style = MaterialTheme.typography.labelMedium)
+                    }
                 }
             }
 
@@ -304,10 +331,10 @@ fun TransactionModalSheet(
                     val icon = CategoryIcon.fromKey(cat.iconKey).icon
                     Surface(
                         shape = RoundedCornerShape(14.dp),
-                        color = if (isSelected) color.copy(alpha = 0.18f) else vyaya.subtleSurface.copy(alpha = 0.65f),
+                        color = if (isSelected) color.copy(alpha = 0.22f) else color.copy(alpha = 0.08f),
                         border = BorderStroke(
                             width = if (isSelected) 1.5.dp else 1.dp,
-                            color = if (isSelected) color else Color.Transparent
+                            color = if (isSelected) color else color.copy(alpha = 0.22f)
                         ),
                         modifier = Modifier
                             .clip(RoundedCornerShape(14.dp))
@@ -318,22 +345,30 @@ fun TransactionModalSheet(
                             .testTag("category_chip_${cat.id}")
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
+                            modifier = Modifier.padding(start = 8.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            horizontalArrangement = Arrangement.spacedBy(7.dp)
                         ) {
-                            Icon(
-                                imageVector = icon,
-                                contentDescription = null,
-                                tint = if (isSelected) color else vyaya.mutedText,
-                                modifier = Modifier.size(16.dp)
-                            )
+                            Box(
+                                modifier = Modifier
+                                    .size(26.dp)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(if (isSelected) color else color.copy(alpha = 0.16f)),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = icon,
+                                    contentDescription = null,
+                                    tint = if (isSelected) Color.White else color,
+                                    modifier = Modifier.size(15.dp)
+                                )
+                            }
                             Text(
                                 text = cat.name,
                                 style = MaterialTheme.typography.labelMedium.copy(
                                     fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium
                                 ),
-                                color = if (isSelected) MaterialTheme.colorScheme.onSurface else vyaya.mutedText
+                                color = if (isSelected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.86f)
                             )
                         }
                     }

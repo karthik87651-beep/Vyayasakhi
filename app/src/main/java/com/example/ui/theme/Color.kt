@@ -79,20 +79,36 @@ val DarkVyayaColors = VyayaColors(
     accent = LuminousEmerald
 )
 
-// Curated soft pastel category colors (hex strings for Room storage + custom picker)
+// Curated soft pastel & modern category colors (24 harmonious hex values for light & dark modes)
 val CategoryColorPalette = listOf(
+    // Warm reds, corals & oranges
     "#D97757", // Terracotta Peach
-    "#5B8FB9", // Soft Sky
-    "#B883C4", // Lavender Mist
-    "#C9963B", // Warm Ochre
-    "#4EA68B", // Sage Mint
+    "#C8553D", // Deep Terracotta
+    "#E06C75", // Soft Coral
     "#D46A84", // Dusty Rose
-    "#6B7FD7", // Periwinkle
-    "#3F9AAE", // Coastal Teal
-    "#8D7B68", // Warm Taupe
+    "#E08E45", // Apricot
+    "#D4A359", // Honey Gold
+    // Yellows & earthy greens
+    "#C9963B", // Warm Ochre
+    "#8FA34D", // Olive Moss
+    "#68A36E", // Meadow Green
+    "#4EA68B", // Sage Mint
     "#1F6F5C", // Deep Emerald
-    "#8492A6", // Cool Slate
-    "#E08E45"  // Apricot
+    "#2F8F83", // Jade Pine
+    // Teals & blues
+    "#3F9AAE", // Coastal Teal
+    "#4FA3C7", // Cerulean Mist
+    "#5B8FB9", // Soft Sky
+    "#4B73B8", // Denim Blue
+    "#6B7FD7", // Periwinkle
+    "#7B68BE", // Iris
+    // Purples, berries & neutrals
+    "#9E75B8", // Soft Plum
+    "#B883C4", // Lavender Mist
+    "#C46D9E", // Berry Mauve
+    "#8D7B68", // Warm Taupe
+    "#6E7C85", // Pebble Slate
+    "#8492A6"  // Cool Slate
 )
 
 fun parseHexColor(hex: String, fallback: Color = DeepEmerald): Color {
